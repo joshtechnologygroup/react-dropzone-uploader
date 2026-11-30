@@ -1,5 +1,4 @@
 /* eslint import/no-extraneous-dependencies: 0 */
-const UglifyJSPlugin = require('uglifyjs-webpack-plugin')
 const path = require('path')
 
 if (process.env.NODE_ENV !== 'production') {
@@ -11,9 +10,12 @@ function createConfig(entry, output) {
     mode: 'production',
     entry,
     output,
-    optimization: {
-      minimizer: [new UglifyJSPlugin()],
-    },
+    // Babel targets the same browsers as pod-react-app's Vite build (es2020: Chrome 87, Edge 88,
+    // Firefox 78, Safari 14), so async/await stays native and regenerator-runtime is never bundled.
+    // webpack's built-in Terser minifies that modern output (UglifyJS only understands ES5).
+    // No `global` polyfill: webpack's adds `new Function("return this")`, which a CSP without
+    // 'unsafe-eval' blocks.
+    node: { global: false },
     module: {
       rules: [
         {

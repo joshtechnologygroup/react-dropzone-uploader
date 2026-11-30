@@ -1,12 +1,12 @@
 {
   "presets": [
-    "@babel/env",
+    ["@babel/env", { "targets": { "chrome": "87", "edge": "88", "firefox": "78", "safari": "14" } }],
     "@babel/react"
   ],
   "plugins": [
     "@babel/plugin-proposal-function-bind",
     "@babel/plugin-proposal-object-rest-spread",
     "@babel/plugin-proposal-class-properties",
-    "@babel/plugin-transform-runtime"
+    ["@babel/plugin-transform-runtime", { "regenerator": false }]
   ]
 }
