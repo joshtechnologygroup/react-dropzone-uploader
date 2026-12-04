@@ -501,7 +501,7 @@ class Dropzone extends React.Component<IDropzoneProps, { active: boolean; dragge
     try {
       params = await getUploadParams(fileWithMeta)
       // @ts-ignore
-    } catch (e:any) {
+    } catch (e) {
       console.error('Error Upload Params', e.stack)
     }
     if (params === null) return
